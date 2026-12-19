@@ -1,26 +1,57 @@
-# 此生何解 · Life Unwritten
+# Life Unwritten (此生何解)
 
-人生没有标准答案，选择会有回响。
+> Life has no standard answer; every choice leaves an echo.
 
-关于财富、关系与自我成长的人生模拟游戏。当前入口已同步本地最新版，包含可配置开局、水墨背景、按选项区分的过场动画、住房与伴侣状态、实际加分预览、成长路线结局、存档和分享重播。
+A browser-based life simulation game about wealth, relationships, and personal growth. Configure your starting point, navigate major life decisions, and watch how financial compounding, housing, companionship, and growth choices shape your path to age 90.
 
-## 使用
+## Features
 
-直接打开 `game/standalone.html` 即可离线游玩，无需安装依赖。React/Vite 入口仍可这样运行：
+- **Configurable starting parameters**: Choose your starting age, assets, annual after-tax income, annual expenses, and financial independence goal mode (dynamic `25 × annual expenses` or custom inflation-adjusted target).
+- **Rich life narrative & state tracking**: Branching choices across education, career, cities, housing, relationships, family, and personal growth, with ink-wash visuals, choice-specific transitions, and actual score previews.
+- **Grounded financial engine**: Uses an inflation- and growth-adjusted annual compounding model with debt interest, bankruptcy checks, financial independence detection, and 300-path baseline Monte Carlo comparisons.
+- **Local saves, rewind & replay**: Progress is saved automatically in browser `localStorage`. Rewind to a past decision, replay the same life with its original choices, start over from the same seed, or share a replay code/link.
+- **Offline single-file build**: Play directly from `game/standalone.html` with no server, account, or installation required.
+
+## Quick Start
+
+### Play Offline
+
+Open `game/standalone.html` directly in Chrome or Safari. No dependencies or internet connection required.
+
+### Run the Web App Locally
 
 ```sh
 npm ci
 npm run dev
 ```
 
-`npm run build` 自动从 `game/` 生成最新页面，再完成类型检查与 Vite 构建，输出仍为 `dist/`。
-
-## 开发与验证
+Build the production bundle (automatically syncs `game/` into `public/life-unwritten.html`, runs TypeScript checks, and builds into `dist/`):
 
 ```sh
-npm test             # 原 Vitest 与独立游戏测试
-npm run test:game    # 独立游戏的28项回归测试
-npm run build:game   # 生成单文件并同步 public 入口
+npm run build
 ```
 
-规则及兼容性边界见 [game/README.md](game/README.md)，接入方式见 [docs/INTEGRATED-GAME.md](docs/INTEGRATED-GAME.md)。原 React/Vite 模块和历史测试保留，旧入口位于 `src/LegacyApp.tsx`。存档仅保存在各浏览器本地；旧 React 版与独立游戏的分享格式不同。
+## Development & Testing
+
+```sh
+npm test             # Run Vitest and standalone game tests
+npm run test:game    # Run standalone game regression tests
+npm run build:game   # Rebuild game/standalone.html and sync public/life-unwritten.html
+```
+
+## Project Structure
+
+- `game/` — Core game source (`index.html`, `app.js`, `style.css`, `finance.js`, `finance-source/`, assets, tests, and standalone builder).
+- `game/standalone.html` — Ready-to-open single-file offline build.
+- `public/life-unwritten.html` — Synced build served by the React/Vite shell.
+- `src/App.tsx` — Web app entry embedding the game via same-origin iframe.
+- `scripts/sync-integrated-game.cjs` — Rebuilds `game/standalone.html` and copies it to `public/life-unwritten.html`.
+- `docs/INTEGRATED-GAME.md` — Integration overview and sync notes.
+
+Detailed gameplay rules and financial formulas are documented in [game/README.md](game/README.md) (in Chinese).
+
+## Privacy & Notes
+
+- This is a simulation game for entertainment and reflection only, not financial advice.
+- All saves and ending collections are stored locally in your browser.
+- Share/replay codes contain the starting parameters, random seed, and choice history.
